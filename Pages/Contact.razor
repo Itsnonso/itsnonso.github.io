@@ -111,8 +111,15 @@
 
         try
         {
+            // Send the sender under every common template variable name: the
+            // EmailJS template reads {{name}}/{{email}} (rendering blank when
+            // only from_name/from_email were sent), and reply_to makes the
+            // delivered email's Reply address the sender.
             var templateParams = new
             {
+                name = contactModel.Name,
+                email = contactModel.Email,
+                reply_to = contactModel.Email,
                 from_name = contactModel.Name,
                 from_email = contactModel.Email,
                 message = contactModel.Message,

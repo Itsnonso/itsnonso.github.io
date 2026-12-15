@@ -72,10 +72,12 @@
     <!-- EmailJS SDK (client-side email service for the contact form) -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script>
-        // Load EmailJS configuration (public client IDs live in appsettings.json)
+        // Load EmailJS configuration (public client IDs live in appsettings.json).
+        // Kept as a promise so sendEmailJS can await it: an early submit must
+        // not race the fetch and fail with "configuration not loaded".
         let emailJSConfig = null;
 
-        fetch('/appsettings.json')
+        const emailJSConfigReady = fetch('/appsettings.json')
             .then(response => response.json())
             .then(config => {
                 emailJSConfig = config.EmailJS;
@@ -109,7 +111,8 @@
         };
 
         // Send email via EmailJS with a 15s timeout; always resolves { ok, error? }
-        window.sendEmailJS = (templateParams) => {
+        window.sendEmailJS = async (templateParams) => {
+            await emailJSConfigReady;
             return new Promise((resolve) => {
                 if (!window.emailjs) {
                     resolve({ ok: false, error: 'EmailJS SDK not loaded' });
