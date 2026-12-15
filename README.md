@@ -1,6 +1,6 @@
 # Chinonso Iwu — Portfolio
 
-Live at **https://itsnonso.github.io**
+Live at **https://chinonsoiwu.dev**
 
 Personal portfolio of Chinonso Iwu, a .NET backend developer based in Metro Vancouver, BC.
 4+ years building payment, booking, wallet and vehicle-hire systems (currently at GIGM).
