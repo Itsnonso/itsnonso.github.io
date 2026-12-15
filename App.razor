@@ -5,9 +5,19 @@
         <FocusOnNavigate RouteData="@routeData" Selector="h1" />
     </Found>
     <NotFound>
-        <PageTitle>Not found</PageTitle>
+        <PageTitle>Not found — Chinonso Iwu</PageTitle>
         <LayoutView Layout="@typeof(MainLayout)">
-            <p role="alert">Sorry, there's nothing at this address.</p>
+            <header class="page-hero">
+                <div class="wrap">
+                    <div class="kicker">404</div>
+                    <h1>Nothing at<br />this <em>address.</em></h1>
+                    <p class="lead" role="alert">Sorry, there's nothing at this address.</p>
+                    <div class="cta">
+                        <a class="btn btn-solid" href="/">Back home</a>
+                        <a class="btn btn-ghost" href="/contact">Contact</a>
+                    </div>
+                </div>
+            </header>
         </LayoutView>
     </NotFound>
 </Router>

@@ -6,63 +6,83 @@
 
 @inject IJSRuntime JS
 
-<PageTitle>Contact - Chinonso</PageTitle>
+<PageTitle>Contact — Chinonso Iwu</PageTitle>
+<RevealInit />
 
-<div class="container my-5 fade-up" @ref="ContactSection">
-    <h2 class="text-center mb-4">Contact Me</h2>
-
-    <div class="p-4 bg-light rounded shadow-sm contact-card">
-        <EditForm Model="contactModel" OnValidSubmit="HandleValidSubmit">
-            <DataAnnotationsValidator />
-            <ValidationSummary />
-
-            <div class="mb-3">
-                <label for="name" class="form-label">Name</label>
-                <InputText id="name" class="form-control bg-white text-dark" placeholder="Your name" aria-label="Name" @bind-value="contactModel.Name" disabled="@isSubmitting" />
-                <ValidationMessage For="() => contactModel.Name" />
-            </div>
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <InputText id="email" type="email" class="form-control bg-white text-dark" placeholder="you@example.com" aria-label="Email" @bind-value="contactModel.Email" disabled="@isSubmitting" />
-                <ValidationMessage For="() => contactModel.Email" />
-            </div>
-            <div class="mb-3">
-                <label for="message" class="form-label">Message</label>
-                <InputTextArea id="message" class="form-control bg-white text-dark" placeholder="Write your message..." aria-label="Message" @bind-value="contactModel.Message" Rows="4" disabled="@isSubmitting" />
-                <ValidationMessage For="() => contactModel.Message" />
-            </div>
-            <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
-                @if (isSubmitting)
-                {
-                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                }
-                @submitButtonText
-            </button>
-        </EditForm>
-
-        @if (!string.IsNullOrEmpty(submitResultMessage))
-        {
-            <div class="alert @submitResultClass mt-3" role="alert">
-                <strong>@submitResultTitle</strong> @submitResultMessage
-            </div>
-        }
+<header class="page-hero">
+    <div class="wrap">
+        <div class="kicker">Contact · Metro Vancouver, BC</div>
+        <h1>Let's build something <em>reliable.</em></h1>
+        <p class="lead">Open to .NET backend roles in Metro Vancouver or remote across Canada.
+           The form goes straight to my inbox — or reach me directly:</p>
     </div>
-</div>
+</header>
+
+<section class="tight">
+    <div class="wrap contact-grid reveal">
+        <div>
+            <ul class="contact-links">
+                <li>
+                    <span class="lbl">Email</span>
+                    <a href="mailto:iwu.nonso11@gmail.com">iwu.nonso11@gmail.com</a>
+                </li>
+                <li>
+                    <span class="lbl">LinkedIn</span>
+                    <a href="https://www.linkedin.com/in/chinonso-iwu" target="_blank" rel="noopener">linkedin.com/in/chinonso-iwu</a>
+                </li>
+                <li>
+                    <span class="lbl">GitHub</span>
+                    <a href="https://github.com/Itsnonso" target="_blank" rel="noopener">github.com/Itsnonso</a>
+                </li>
+                <li>
+                    <span class="lbl">Location</span>
+                    Metro Vancouver, BC, Canada
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <EditForm Model="contactModel" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <div class="field">
+                    <label for="name">Name</label>
+                    <InputText id="name" placeholder="Your name" aria-label="Name"
+                               @bind-Value="contactModel.Name" disabled="@isSubmitting" />
+                    <ValidationMessage For="() => contactModel.Name" />
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <InputText id="email" type="email" placeholder="you@example.com" aria-label="Email"
+                               @bind-Value="contactModel.Email" disabled="@isSubmitting" />
+                    <ValidationMessage For="() => contactModel.Email" />
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <InputTextArea id="message" placeholder="Write your message..." aria-label="Message"
+                                   @bind-Value="contactModel.Message" Rows="5" disabled="@isSubmitting" />
+                    <ValidationMessage For="() => contactModel.Message" />
+                </div>
+                <button type="submit" class="btn btn-solid" disabled="@isSubmitting">
+                    @submitButtonText
+                </button>
+            </EditForm>
+
+            @if (!string.IsNullOrEmpty(submitResultMessage))
+            {
+                <div class="form-alert @submitResultClass" role="alert">
+                    <strong>@submitResultTitle</strong> @submitResultMessage
+                </div>
+            }
+        </div>
+    </div>
+</section>
 
 @code {
-    private ElementReference ContactSection;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            await JS.InvokeVoidAsync("observeElement", ContactSection);
-        }
-    }
-
     private ContactModel contactModel = new();
-    private bool isSubmitting = false;
-    private string submitButtonText = "Send Message";
+    private bool isSubmitting;
+    private string submitButtonText = "Send message";
     private string submitResultMessage = string.Empty;
     private string submitResultClass = string.Empty;
     private string submitResultTitle = string.Empty;
@@ -85,7 +105,7 @@
     private async Task HandleValidSubmit()
     {
         isSubmitting = true;
-        submitButtonText = "Sending...";
+        submitButtonText = "Sending…";
         submitResultMessage = string.Empty;
         submitResultTitle = string.Empty;
 
@@ -99,50 +119,36 @@
                 to_name = "Chinonso"
             };
 
-            // Call EmailJS with improved error handling
-            var resultJson = await JS.InvokeAsync<JsonElement>("sendEmailJS", templateParams);
-
-            // Parse the result
-            bool isSuccess = resultJson.TryGetProperty("ok", out var okProp) && okProp.GetBoolean();
+            var result = await JS.InvokeAsync<JsonElement>("sendEmailJS", templateParams);
+            var isSuccess = result.TryGetProperty("ok", out var okProp) && okProp.GetBoolean();
 
             if (isSuccess)
             {
                 submitResultTitle = "Success!";
-                submitResultMessage = "Your message has been sent successfully. I'll get back to you soon!";
-                submitResultClass = "alert-success";
-                contactModel = new ContactModel(); // reset form
+                submitResultMessage = "Your message has been sent. I'll get back to you soon.";
+                submitResultClass = "success";
+                contactModel = new ContactModel();
             }
             else
             {
-                string errorMsg = "Unable to send message at this time.";
-                if (resultJson.TryGetProperty("error", out var errorProp))
-                {
-                    errorMsg = errorProp.GetString() ?? errorMsg;
-                }
-
-                submitResultTitle = "Error";
-                submitResultMessage = errorMsg;
-                submitResultClass = "alert-danger";
+                var errorMsg = result.TryGetProperty("error", out var errorProp)
+                    ? errorProp.GetString() ?? "Unable to send message at this time."
+                    : "Unable to send message at this time.";
+                submitResultTitle = "Error.";
+                submitResultMessage = $"{errorMsg} You can also email me directly at iwu.nonso11@gmail.com.";
+                submitResultClass = "error";
             }
         }
-        catch (JSException jsEx)
+        catch (Exception ex) when (ex is JSException or TaskCanceledException)
         {
-            submitResultTitle = "Error";
-            submitResultMessage = "Failed to send message. Please try again or contact me directly via email.";
-            submitResultClass = "alert-danger";
-            Console.Error.WriteLine($"JS Exception: {jsEx.Message}");
-        }
-        catch (Exception ex)
-        {
-            submitResultTitle = "Error";
-            submitResultMessage = "An unexpected error occurred. Please try again later.";
-            submitResultClass = "alert-danger";
-            Console.Error.WriteLine($"Exception: {ex.Message}");
+            submitResultTitle = "Error.";
+            submitResultMessage = "Failed to send message. Please try again, or email me directly at iwu.nonso11@gmail.com.";
+            submitResultClass = "error";
         }
         finally
         {
             isSubmitting = false;
-            submitButtonText = "Send Message";
+            submitButtonText = "Send message";
         }
     }
 }

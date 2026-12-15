@@ -1,15 +1,1 @@
-{
-  "name": "MyPortfolio",
-  "short_name": "Portfolio",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0d6efd",
-  "icons": [
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
-}
+{"background_color":"#08080c","description":"Portfolio of Chinonso Iwu, .NET backend developer in Metro Vancouver, BC.","display":"standalone","icons":[{"sizes":"any","src":"favicon.svg","type":"image/svg+xml"}],"name":"Chinonso Iwu — .NET Backend Developer","short_name":"Chinonso Iwu","start_url":"/","theme_color":"#08080c"}
