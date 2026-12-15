@@ -1,8 +1,18 @@
 @inherits LayoutComponentBase
 
-<div class="page">
-    <NavMenu />
-    <div class="container py-4">
-        @Body
+<NavMenu />
+
+<main>
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <span>© @DateTime.Now.Year Chinonso Iwu · Metro Vancouver, BC</span>
+        <span>
+            <a href="https://www.linkedin.com/in/chinonso-iwu" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/Itsnonso" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="mailto:iwu.nonso11@gmail.com">iwu.nonso11@gmail.com</a>
+        </span>
     </div>
-</div>
+</footer>

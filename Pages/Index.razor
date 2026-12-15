@@ -1,13 +1,156 @@
 @page "/"
 
-<PageTitle>Home - Chinonso Iwu | .NET Backend Developer</PageTitle>
+<PageTitle>Chinonso Iwu — .NET Backend Developer</PageTitle>
+<RevealInit />
 
-<div class="hero-section d-flex align-items-center justify-content-center text-center text-light">
-    <div>
-        <h1 class="display-3 fw-bold animate-fade-in">Hi, I'm Chinonso Iwu</h1>
-        <p class="lead animate-fade-in-delay">.NET Backend Developer | Building Scalable Enterprise Solutions</p>
-        <a href="/portfolio" class="btn btn-primary btn-lg mt-3 animate-fade-in-delay2" role="button" aria-label="View my portfolio">View My Work</a>
+<header class="hero">
+    <div class="wrap">
+        <div class="kicker">.NET Backend Developer · Metro Vancouver, BC</div>
+        <h1>Systems that<br />move <em>money</em><br />and people.</h1>
+        <p>I'm Chinonso Iwu. For 4+ years I've built the backend services behind payments,
+           bookings, wallets and vehicle hire — currently at GIGM, handling ~500 transactions a day.</p>
+        <div class="cta">
+            <a class="btn btn-solid" href="#work">See the work</a>
+            <a class="btn btn-ghost" href="/contact">Get in touch</a>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">Scroll</div>
     </div>
-</div>
+</header>
 
+<section id="about">
+    <div class="wrap reveal">
+        <div class="chapter"><b>01</b> — About</div>
+        <h2>Clean APIs. Boring reliability. <em>Shipped end to end.</em></h2>
+        <p class="lead">Based in Metro Vancouver, BC. I work in C# and ASP.NET Core,
+           deploy to Azure and AWS, and care about the unglamorous parts — data integrity,
+           failure modes, observability — that keep production calm. AWS certified in cloud and AI.</p>
+        <div class="stats">
+            <div class="stat"><div class="n">4+</div><div class="l">years building production backends</div></div>
+            <div class="stat"><div class="n">~500</div><div class="l">transactions a day on systems I help run</div></div>
+            <div class="stat"><div class="n">2</div><div class="l">AWS certifications — Cloud &amp; AI Practitioner</div></div>
+            <div class="stat"><div class="n">~20</div><div class="l">developers on the GIGM team</div></div>
+        </div>
+    </div>
+</section>
 
+<section id="work">
+    <div class="wrap">
+        <div class="chapter reveal"><b>02</b> — Selected work</div>
+
+        <article class="project reveal">
+            <div class="num" aria-hidden="true">01</div>
+            <div>
+                <h3>FplCoManager</h3>
+                <div class="meta">Personal project · Live on AWS</div>
+                <p>An FPL co-manager that crunches squad, transfer and captaincy decisions.
+                   A .NET 10 API on Lambda behind CloudFront, a React front end, infrastructure
+                   as code with Terraform, and CI/CD on every push to master.
+                   My playground for doing cloud properly.</p>
+                <div class="tags">
+                    <span class="tag">.NET 10</span><span class="tag">React</span>
+                    <span class="tag">AWS Lambda</span><span class="tag">S3 / CloudFront</span>
+                    <span class="tag">Terraform</span>
+                </div>
+                <a class="project-link" href="https://d35v5a51rik56f.cloudfront.net/" target="_blank" rel="noopener">Visit the live site →</a>
+            </div>
+        </article>
+
+        <article class="project reveal">
+            <div class="num" aria-hidden="true">02</div>
+            <div>
+                <h3>hireX Backend</h3>
+                <div class="meta">GIGM · Production</div>
+                <p>The vehicle-hire marketplace backend, built end to end: merchant onboarding,
+                   listings, booking flow and payments integration for a live merchant network.</p>
+                <div class="tags">
+                    <span class="tag">ASP.NET Core</span><span class="tag">SQL Server</span>
+                    <span class="tag">REST APIs</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="project reveal">
+            <div class="num" aria-hidden="true">03</div>
+            <div>
+                <h3>Payment Service</h3>
+                <div class="meta">GIGM · Production</div>
+                <p>Built v1 of the payment service powering bookings and wallet transactions
+                   across the platform — the money path, where correctness is the whole job.</p>
+                <div class="tags">
+                    <span class="tag">C#</span><span class="tag">Payments</span>
+                    <span class="tag">Wallets</span><span class="tag">Azure</span>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="experience">
+    <div class="wrap reveal">
+        <div class="chapter"><b>03</b> — Experience</div>
+        <h2>Where I've <em>done it.</em></h2>
+        <div style="margin-top:40px">
+            <div class="job">
+                <div class="when">2022 — PRESENT</div>
+                <div>
+                    <h3>Software Developer · GIGM</h3>
+                    <p>Full-time on a ~20-developer team building transport and mobility platforms:
+                       payment service v1, booking and wallet systems, and the hireX backend end to end.</p>
+                </div>
+            </div>
+            <div class="job">
+                <div class="when">2019 — 2022</div>
+                <div>
+                    <h3>Software Developer · Telnet Nigeria</h3>
+                    <p>Software services for client companies in Lagos — the .NET foundation
+                       and production habits.</p>
+                </div>
+            </div>
+            <div class="job">
+                <div class="when">EDUCATION</div>
+                <div>
+                    <h3>B.Tech Information Technology · Bells University, 2018</h3>
+                    <p>Diploma in Information &amp; Communication Technology in Business,
+                       Pacific Link College, 2023.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills" aria-label="Skills">
+            <span class="skill">C#</span><span class="skill">ASP.NET Core</span>
+            <span class="skill">REST APIs</span><span class="skill">SQL Server</span>
+            <span class="skill">Azure</span><span class="skill">AWS</span>
+            <span class="skill">Docker</span><span class="skill">CI/CD</span>
+            <span class="skill">Blazor</span><span class="skill">JavaScript</span>
+            <span class="skill">React*</span>
+        </div>
+        <p class="footnote">* personal projects</p>
+
+        <div class="certs">
+            <article class="cert">
+                <div class="yr">2025</div>
+                <h3>AWS Certified Cloud Practitioner</h3>
+                <p>Cloud fundamentals, AWS services, security and pricing.</p>
+            </article>
+            <article class="cert">
+                <div class="yr">2026</div>
+                <h3>AWS Certified AI Practitioner</h3>
+                <p>AI/ML concepts and AWS AI services, applied practically.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="finale" id="contact">
+    <div class="wrap reveal">
+        <div class="chapter"><b>04</b> — Contact</div>
+        <h2>Let's build something <em>reliable.</em></h2>
+        <p class="lead">Open to .NET backend roles in Metro Vancouver or remote across Canada.</p>
+        <div class="cta">
+            <a class="btn btn-solid" href="mailto:iwu.nonso11@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/chinonso-iwu" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/Itsnonso" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="/contact">Contact form</a>
+        </div>
+    </div>
+</section>

@@ -1,18 +1,15 @@
 @using Microsoft.AspNetCore.Components.Routing
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="/">Chinonso Iwu</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><NavLink class="nav-link" href="/" Match="NavLinkMatch.All">Home</NavLink></li>
-                <li class="nav-item"><NavLink class="nav-link" href="/about">About</NavLink></li>
-                <li class="nav-item"><NavLink class="nav-link" href="/portfolio">Portfolio</NavLink></li>
-                <li class="nav-item"><NavLink class="nav-link" href="/contact">Contact</NavLink></li>
-            </ul>
+<nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+        <a class="logo" href="/">Chinonso Iwu<span>.</span></a>
+        <div class="navlinks">
+            <a class="nav-page" href="/#about">About</a>
+            <a class="nav-page" href="/#work">Work</a>
+            <a class="nav-page" href="/#experience">Experience</a>
+            <NavLink class="nav-page" href="/contact">Contact</NavLink>
+            <a class="nav-ext" href="https://www.linkedin.com/in/chinonso-iwu" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="nav-ext" href="https://github.com/Itsnonso" target="_blank" rel="noopener">GitHub</a>
         </div>
     </div>
 </nav>

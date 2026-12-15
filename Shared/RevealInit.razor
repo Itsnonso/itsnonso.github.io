@@ -1,0 +1,14 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@code {
+    // Wires up IntersectionObserver scroll-reveal for .reveal elements on the page.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try { await JS.InvokeVoidAsync("initReveals"); }
+            catch (JSException) { /* reveal is progressive enhancement only */ }
+        }
+    }
+}
